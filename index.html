@@ -66,6 +66,23 @@ p{margin:0}
 .cta-stack .btn{width:100%}
 .hero .note{margin-top:18px;color:var(--mute);font-size:14px}
 
+#choose{color:var(--blue-d);font-size:14px;text-underline-offset:3px;justify-self:center}
+#compat{color:var(--ink-2);line-height:1.45}
+#downloads{background:white;color:var(--ink-2);padding:24px;width:min(420px,calc(100% - 32px));margin:auto;border:0;border-radius:24px;text-align:left}
+#downloads[open]:not(:modal){position:relative}
+#downloads:not(:modal) form{display:none}
+#downloads::backdrop{background:#0b164080}
+#downloads h2{font-size:24px;line-height:36px;margin:0 40px 18px 0}
+#downloads button{position:absolute;right:18px;top:21px;width:40px;height:40px;border-radius:50%;border:0;background:var(--blue-l);color:var(--blue-d);font-size:26px;cursor:pointer}
+#downloads .option{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:14px;border:2px solid var(--line);border-radius:var(--r);margin:10px 0;text-decoration:none}
+#downloads .option:hover,#downloads .option[aria-current]{background:#f4f9ff;border-color:var(--blue)}
+#downloads .option[aria-current] strong::after{content:"Recommended";font-size:11px;background:var(--blue-l);margin-left:8px;padding:3px 7px;border-radius:9px}
+#downloads strong,#downloads a{font-weight:900;color:var(--blue-d)}
+#downloads small{grid-column:1/-1;color:var(--ink-2);line-height:1.45}
+#downloads .format{font-size:13px;font-weight:800}
+#downloads p{font-size:14px;line-height:1.5;margin:16px 0 0}
+@media(max-width:400px){#downloads{padding:16px}#downloads button{top:14px;right:12px}#downloads .option[aria-current] strong::after{display:table;margin:4px 0 0}}
+
 /* strip (language bar) */
 .strip{border-block:2px solid var(--line);position:relative;overflow:hidden;background:#fff}
 .strip .track{display:flex;gap:44px;width:max-content;padding:18px 0;animation:marquee 34s linear infinite}
@@ -254,6 +271,27 @@ p{margin:0}
 </style>
 </head>
 <body>
+<dialog id="downloads" aria-labelledby="download-title" open>
+  <form method="dialog"><button aria-label="Close downloads">×</button></form>
+  <h2 id="download-title">Install Pokebots</h2>
+  <a class="option" id="Mac" href="https://github.com/stevmolina/pokebots/releases/download/v1.0.0/Pokebots-1.0.0-arm64.dmg">
+    <strong>Mac</strong><span class="format">.dmg ↓</span>
+    <small>Apple silicon · macOS 13 or later</small>
+  </a>
+  <a class="option" id="Windows" href="https://github.com/stevmolina/pokebots/releases/download/desktop-1.0.0/Pokebots-1.0.0-win-x64.exe">
+    <strong>Windows</strong><span class="format">.exe ↓</span>
+    <small>x64 · Unsigned beta · SmartScreen may show a warning</small>
+  </a>
+  <a class="option" id="Linux" href="https://github.com/stevmolina/pokebots/releases/download/desktop-1.0.0/Pokebots-1.0.0-linux-x64.deb">
+    <strong>Linux</strong><span class="format">.deb ↓</span>
+    <small>Debian or Ubuntu · x64 · Beta</small>
+  </a>
+  <p>Windows and Linux need manual updates. To check your Mac chip, open About This Mac.</p>
+  <p>Using an Intel Mac or a phone? <a href="https://app.pokebots.xyz/app">Use the web app</a></p>
+</dialog>
+<script>
+  if (typeof document.getElementById('downloads').showModal === 'function') document.getElementById('downloads').close();
+</script>
 <header class="bar" id="top"><div class="wrap">
   <a class="logo" href="#top"><img src="blue.webp" alt="" width="40" height="40"/>pokebots</a>
   <a class="btn btn-p" href="https://app.pokebots.xyz/app">Get started</a>
@@ -273,8 +311,9 @@ p{margin:0}
     <h1 class="pop" style="animation-delay:.25s">The <b>lively</b> way to work with bots.</h1>
     <div class="cta-stack pop" style="animation-delay:.4s">
       <a class="btn btn-p" href="https://app.pokebots.xyz/app">Get started</a>
-      <a class="btn btn-g" href="https://github.com/stevmolina/pokebots/releases/download/v1.0.0/Pokebots-1.0.0-arm64.dmg" aria-describedby="mac-compat">Download for Mac</a>
-      <small id="mac-compat">Apple silicon · macOS 13 or later</small>
+      <a id="install" class="btn btn-g" href="#downloads" aria-describedby="compat">Desktop downloads</a>
+      <small id="compat">Mac · Windows · Linux</small>
+      <a id="choose" href="#downloads" hidden>All downloads</a>
     </div>
     <p class="note pop" style="animation-delay:.55s">Free to start. Bring your own AI subscription.</p>
   </div>
@@ -394,7 +433,7 @@ p{margin:0}
     <div class="rv d1">
       <div class="kick">power up with</div>
       <h2>pokebots on your desk</h2>
-      <p>Bots with their own computers, in chats, rooms, and calls. One click away on your Mac.</p>
+      <p>Bots with their own computers, in chats, rooms, and calls. One click away on your computer.</p>
       <a class="btn btn-w" href="https://app.pokebots.xyz/app">Get started</a>
     </div>
   </div>
@@ -424,7 +463,7 @@ p{margin:0}
       <div><h3>Product</h3><a href="https://app.pokebots.xyz/app">Get started</a><a href="#faces">Meet the bots</a><span>Rooms</span><span>Calls</span></div>
       <div><h3>The desk</h3><span>Screen</span><span>Files</span><span>Terminal</span><span>Take control</span></div>
       <div><h3>Faces</h3><span>Blue</span><span>Mint</span><span>Orange</span><span>Purple</span></div>
-      <div><h3>Start</h3><a href="https://app.pokebots.xyz/app">Get started</a><a href="https://github.com/stevmolina/pokebots/releases/download/v1.0.0/Pokebots-1.0.0-arm64.dmg">Mac · Apple silicon</a><span>Open to everyone</span></div>
+      <div><h3>Start</h3><a href="https://app.pokebots.xyz/app">Get started</a><a href="#downloads" id="footer-download">Desktop downloads</a><span>Open to everyone</span></div>
       <div class="say"><h3>start with one bot</h3><p>Meet your bot today.</p><a class="btn btn-w" href="https://app.pokebots.xyz/app">Get started</a></div>
     </div>
     <div class="bottom">
@@ -439,6 +478,60 @@ p{margin:0}
   </div></div>
 </footer>
 
+<script id="desktop-downloads">
+(function(){
+  const byId = id => document.getElementById(id);
+  const dialog = byId('downloads');
+  const install = byId('install');
+  const choose = byId('choose');
+  function openDownloads(event) {
+    if (typeof dialog.showModal !== 'function') return;
+    event.preventDefault();
+    dialog.showModal();
+  }
+  for (const link of [install, choose, byId('footer-download')]) {
+    link.addEventListener('click', openDownloads);
+  }
+
+  // Safari and Firefox can report "Intel" on Apple silicon. Reduced user
+  // agents can also hide ARM on Windows and Linux. Ask before guessing.
+  async function recommend(nav) {
+    const hints = nav.userAgentData;
+    const ua = nav.userAgent || '';
+    const platform = hints?.platform || nav.platform || '';
+    if (hints?.mobile || /Android|iPhone|iPad|iPod|Mobile|CrOS/i.test(ua) ||
+        (/Mac/i.test(platform) && nav.maxTouchPoints > 1)) return;
+    const os = /^Mac/i.test(platform) ? 'Mac' : /^Win/i.test(platform) ? 'Windows' :
+      /^Linux/i.test(platform) ? 'Linux' : null;
+    if (!os) return;
+    // A direct link needs explicit CPU details. Without them the button
+    // opens all formats with the requirements in view.
+    let cpu;
+    try {
+      cpu = await hints?.getHighEntropyValues?.(['architecture', 'bitness', 'platformVersion']);
+    } catch { /* The browser can decline. Keep the chooser. */ }
+    const arch = cpu?.architecture;
+    const bits = cpu?.bitness;
+    const major = parseInt(cpu?.platformVersion, 10);
+    if ((os === 'Mac' && (arch === 'x86' || major < 13)) ||
+        (os !== 'Mac' && (arch === 'arm' || /arm|aarch|i[3-6]86/i.test(platform+' '+ua))) ||
+        bits === '32' || (arch && !['arm','x86'].includes(arch))) {
+      byId('compat').textContent = 'Use the web app on this device';
+      return;
+    }
+    const option = byId(os);
+    install.textContent = 'Install for ' + os;
+    const compatible = bits === '64' && (os === 'Mac' ? arch === 'arm' && major >= 13 : arch === 'x86');
+    byId('compat').textContent = (compatible ? '' : 'Check compatibility · ') + option.querySelector('small').textContent;
+    if (!compatible) return;
+    option.setAttribute('aria-current', 'true');
+    choose.hidden = false;
+    install.removeEventListener('click', openDownloads);
+    install.href = option.href;
+  }
+  recommend(navigator);
+})();
+</script>
 <script>
 (function(){
   var html=document.documentElement, motion=html.classList.contains('js');
