@@ -17,8 +17,8 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
   ['old macOS', 'macOS', {...arm, platformVersion:'12.6'}],
   ['Mac without version', 'macOS', arm, 'Mac'],
   ['Safari hides chip', 'MacIntel', null, 'Mac'],
-  ['iPad desktop mode', 'MacIntel', null, null, false, {maxTouchPoints:5}],
-  ['iPhone', 'iPhone', null],
+  ['iPad desktop mode', 'MacIntel', null, 'iPhone', false, {maxTouchPoints:5}],
+  ['iPhone', 'iPhone', null, 'iPhone', false, {userAgent:'iPhone'}],
   ['Windows x64', 'Windows', x64, 'Windows', true],
   ['Windows ARM', 'Windows', arm],
   ['Windows 32-bit', 'Windows', {...x64, bitness:'32'}],
@@ -27,7 +27,7 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
   ['Linux ARM', 'Linux', arm],
   ['Linux ARM without hints', 'Linux aarch64', null],
   ['ChromeOS', 'Linux', x64, null, false, {userAgent:'CrOS'}],
-  ['Android', 'Linux', x64, null, false, {userAgent:'Android'}],
+  ['Android', 'Linux', x64, 'Android', false, {userAgent:'Android'}],
   ['blocked hints', 'Linux', 'denied', 'Linux'],
   ['unknown', 'Other', x64],
 ]) {
@@ -38,20 +38,24 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
       return cpu;
     }};
     const elements = {};
-    for (const id of ['install','choose','footer-download','downloads','compat',...Object.keys(formats)]) {
+    for (const id of ['install','choose','footer-download','downloads','compat','others','iPhone','Android',...Object.keys(formats)]) {
       const tag = html.match(new RegExp('<[^>]+ id="'+id+'"[^>]*>'))[0];
       elements[id] = {
         href:tag.match(/href="([^"]+)"/)?.[1],
         hidden:tag.includes(' hidden'),
+        classList:{add(name){elements[id].className = name;}},
         querySelector(){return {textContent:'Requirements'};},
         addEventListener(type, cb){this[type] = cb;},
         removeEventListener(type, cb){if(this[type] === cb) delete this[type];},
         setAttribute(name, val){this[name] = val;},
       };
     }
-    runInNewContext(source, {navigator, document:{getElementById:id=>elements[id]}});
+    runInNewContext(source, {navigator, location:{hash:''}, document:{getElementById:id=>elements[id]}});
     await new Promise(resolve=>setImmediate(resolve));
     const {install,choose} = elements;
+    const phone = ['iPhone','Android'].includes(buttonOS);
+    assert.equal(elements.downloads.className, phone ? 'phones' : undefined);
+    if (phone) assert.equal(elements[buttonOS]['aria-current'], 'true');
     assert.equal(install.textContent, buttonOS ? 'Install for '+buttonOS : undefined);
     assert.equal(choose.hidden, !direct);
     const links = [elements['footer-download'], direct ? choose : install];
@@ -77,3 +81,11 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
     }
   });
 }
+
+test('the app links open the phone steps', () => {
+  const calls = [];
+  const el = id => ({addEventListener(){}, setAttribute(name){calls.push(id+' '+name);},
+    classList:{add(name){calls.push(id+' '+name);}}, showModal(){calls.push(id+' open');}});
+  runInNewContext(source, {navigator:{platform:'Other'}, location:{hash:'#android'}, document:{getElementById:el}});
+  assert.deepEqual(calls, ['Android aria-current','downloads phones','downloads open']);
+});

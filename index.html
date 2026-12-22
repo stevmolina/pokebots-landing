@@ -80,6 +80,15 @@ p{margin:0}
 #downloads strong,#downloads a{font-weight:900;color:var(--blue-d)}
 #downloads small{grid-column:1/-1;color:var(--ink-2);line-height:1.45}
 #downloads .format{font-size:13px;font-weight:800}
+#downloads .handset{padding:14px;border:2px solid var(--line);border-radius:var(--r);margin:10px 0}
+#downloads .handset[aria-current]{background:#f4f9ff;border-color:var(--blue)}
+#downloads .handset ol{margin:8px 0 12px;padding-left:20px;font-size:14px;line-height:1.6}
+#downloads .handset .btn{width:100%;color:white}
+#downloads .handset small{display:block;margin-top:14px}
+#downloads h3{font-size:16px;margin:20px 0 0}
+#downloads.phones>:is(h3,p,.option,.handset:not([aria-current])){display:none}
+#downloads:not(.phones) #others{display:none}
+#downloads #others{position:static;width:100%;height:auto;padding:12px;background:none;font:800 14px Nunito,sans-serif}
 #downloads p{font-size:14px;line-height:1.5;margin:16px 0 0}
 @media(max-width:400px){#downloads{padding:16px}#downloads button{top:14px;right:12px}#downloads .option[aria-current] strong::after{display:table;margin:4px 0 0}}
 
@@ -274,6 +283,19 @@ p{margin:0}
 <dialog id="downloads" aria-labelledby="download-title" open>
   <form method="dialog"><button aria-label="Close downloads">×</button></form>
   <h2 id="download-title">Install Pokebots</h2>
+  <h3>On your phone</h3>
+  <section class="handset" id="iPhone">
+    <strong>iPhone and iPad</strong>
+    <ol><li>Open Pokebots in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Open it from there and sign in.</li></ol>
+    <a class="btn btn-p" href="https://app.pokebots.xyz/app">Open Pokebots</a>
+    <small>The TestFlight app is coming soon.</small>
+  </section>
+  <section class="handset" id="Android">
+    <strong>Android</strong>
+    <ol><li>Tap Download, then open the file.</li><li>If Android asks, allow installs from your browser.</li><li>Tap Install.</li></ol>
+    <a class="btn btn-p" href="https://github.com/stevmolina/pokebots/releases/download/android-latest/Pokebots.apk">Download for Android</a>
+  </section>
+  <h3>On your computer</h3>
   <a class="option" id="Mac" href="https://github.com/stevmolina/pokebots/releases/download/v1.0.1/Pokebots-1.0.1-arm64.dmg">
     <strong>Mac</strong><span class="format">.dmg ↓</span>
     <small>Apple silicon · macOS 13 or later</small>
@@ -287,7 +309,8 @@ p{margin:0}
     <small>Debian or Ubuntu · x64 · Beta</small>
   </a>
   <p>Windows and Linux need manual updates. To check your Mac chip, open About This Mac.</p>
-  <p>Using an Intel Mac or a phone? <a href="https://app.pokebots.xyz/app">Use the web app</a></p>
+  <p>Using an Intel Mac? <a href="https://app.pokebots.xyz/app">Use the web app</a></p>
+  <button type="button" id="others">Other devices</button>
 </dialog>
 <script>
   {
@@ -317,8 +340,8 @@ p{margin:0}
     <h1 class="pop" style="animation-delay:.25s">The <b>lively</b> way to work with bots.</h1>
     <div class="cta-stack pop" style="animation-delay:.4s">
       <a class="btn btn-p" href="https://app.pokebots.xyz/app">Get started</a>
-      <a id="install" class="btn btn-g" href="#downloads" aria-describedby="compat">Desktop downloads</a>
-      <small id="compat">Mac · Windows · Linux</small>
+      <a id="install" class="btn btn-g" href="#downloads" aria-describedby="compat">Install the app</a>
+      <small id="compat">iPhone · Android · Mac · Windows · Linux</small>
       <a id="choose" href="#downloads" hidden>All downloads</a>
     </div>
     <p class="note pop" style="animation-delay:.55s">Free to start. Bring your own AI subscription.</p>
@@ -418,9 +441,9 @@ p{margin:0}
     </div>
   </div>
   <div class="field" aria-hidden="true">
-    <div class="dev" style="left:4%;top:12%" data-speed=".18"><div class="inner" style="--rot:-16deg"><div class="phone"><div class="message"><img src="purple.webp" alt=""/><i></i></div><i class="on"></i><i></i><i class="on"></i><i></i></div></div></div>
+    <div class="dev" style="left:4%;top:12%" data-speed=".18"><div class="inner" style="--rot:-16deg"><div class="handset"><div class="message"><img src="purple.webp" alt=""/><i></i></div><i class="on"></i><i></i><i class="on"></i><i></i></div></div></div>
     <div class="dev" style="left:50%;top:22%;margin-left:-150px" data-speed="-.08"><div class="inner" style="--rot:4deg;animation-delay:-2s"><div class="laptop"><div class="scr"><div class="video"><img src="blue.webp" alt=""/></div><div class="detail"><svg viewBox="0 0 48 32"><path d="M8 8h32M8 16h25M8 24h18"/></svg></div><div class="detail"><svg viewBox="0 0 48 32"><path d="M6 16h4m5-5v10m6-16v22m6-18v14m6-18v22m6-16v10m5-5h2"/></svg></div></div><div class="base"></div></div></div></div>
-    <div class="dev" style="right:6%;top:4%" data-speed=".24"><div class="inner" style="--rot:14deg;animation-delay:-4s"><div class="phone" style="border-color:#9b82f0"><i class="on"></i><div class="message"><img src="orange.webp" alt=""/><i></i></div><i class="on"></i><i></i></div></div></div>
+    <div class="dev" style="right:6%;top:4%" data-speed=".24"><div class="inner" style="--rot:14deg;animation-delay:-4s"><div class="handset" style="border-color:#9b82f0"><i class="on"></i><div class="message"><img src="orange.webp" alt=""/><i></i></div><i class="on"></i><i></i></div></div></div>
     <div class="dev" style="left:22%;top:66%" data-speed="-.2"><div class="inner" style="--rot:-10deg;animation-delay:-1s"><div class="tile" style="background:#5cc79e"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c0-3 3-5 6-5s6 2 6 5zM12 19c0-3 2-5 4-5 3 0 6 2 6 5z"/></svg></div></div></div>
     <div class="dev" style="right:24%;top:70%" data-speed=".14"><div class="inner" style="--rot:12deg;animation-delay:-3s"><div class="tile" style="background:#f2843c"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l3 4-2 2c1 3 4 6 7 7l2-2 4 3-2 4C10 21 3 14 2 5z"/></svg></div></div></div>
     <div class="dev" style="left:14%;top:0" data-speed="-.3"><div class="inner" style="--rot:20deg;animation-delay:-5s"><div class="tile" style="background:#2f7cf6;width:46px;height:46px"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v11H9l-5 4z"/></svg></div></div></div>
@@ -469,7 +492,7 @@ p{margin:0}
       <div><h3>Product</h3><a href="https://app.pokebots.xyz/app">Get started</a><a href="#faces">Meet the bots</a><span>Rooms</span><span>Calls</span></div>
       <div><h3>The desk</h3><span>Screen</span><span>Files</span><span>Terminal</span><span>Take control</span></div>
       <div><h3>Faces</h3><span>Blue</span><span>Mint</span><span>Orange</span><span>Purple</span></div>
-      <div><h3>Start</h3><a href="https://app.pokebots.xyz/app">Get started</a><a href="#downloads" id="footer-download">Desktop downloads</a><span>Open to everyone</span></div>
+      <div><h3>Start</h3><a href="https://app.pokebots.xyz/app">Get started</a><a href="#downloads" id="footer-download">Install the app</a><span>Open to everyone</span></div>
       <div class="say"><h3>start with one bot</h3><p>Meet your bot today.</p><a class="btn btn-w" href="https://app.pokebots.xyz/app">Get started</a></div>
     </div>
     <div class="bottom">
@@ -495,6 +518,7 @@ p{margin:0}
     event.preventDefault();
     dialog.showModal();
   }
+  byId('others').addEventListener('click', () => dialog.classList.remove('phones'));
   for (const link of [install, choose, byId('footer-download')]) {
     link.addEventListener('click', openDownloads);
   }
@@ -505,8 +529,17 @@ p{margin:0}
     const hints = nav.userAgentData;
     const ua = nav.userAgent || '';
     const platform = hints?.platform || nav.platform || '';
-    if (hints?.mobile || /Android|iPhone|iPad|iPod|Mobile|CrOS/i.test(ua) ||
-        (/Mac/i.test(platform) && nav.maxTouchPoints > 1)) return;
+    // An iPad reports itself as a Mac with a touch screen.
+    const phone = /Android/i.test(ua) ? 'Android' :
+      /iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && nav.maxTouchPoints > 1) ? 'iPhone' : null;
+    if (phone) {
+      install.textContent = 'Install for ' + phone;
+      byId('compat').textContent = phone === 'iPhone' ? 'Add it to your Home Screen' : 'Free download from this page';
+      byId(phone).setAttribute('aria-current', 'true');
+      dialog.classList.add('phones');
+      return;
+    }
+    if (hints?.mobile || /Mobile|CrOS/i.test(ua)) return;
     const os = /^Mac/i.test(platform) ? 'Mac' : /^Win/i.test(platform) ? 'Windows' :
       /^Linux/i.test(platform) ? 'Linux' : null;
     if (!os) return;
@@ -538,6 +571,13 @@ p{margin:0}
     install.href = option.href;
   }
   recommend(navigator);
+  // The Pokebots app links here from its "get the phone app" buttons and QR codes.
+  const target = {'#iphone':'iPhone','#android':'Android'}[location.hash.toLowerCase()];
+  if (target) {
+    byId(target).setAttribute('aria-current', 'true');
+    dialog.classList.add('phones');
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+  }
 })();
 </script>
 <script>
