@@ -23,7 +23,7 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
   ['Windows ARM', 'Windows', arm],
   ['Windows 32-bit', 'Windows', {...x64, bitness:'32'}],
   ['Windows hidden CPU', 'Win32', null, 'Windows'],
-  ['Linux x64', 'Linux', x64, 'Linux', true],
+  ['Linux x64, unknown distribution', 'Linux', x64, 'Linux'],
   ['Linux ARM', 'Linux', arm],
   ['Linux ARM without hints', 'Linux aarch64', null],
   ['ChromeOS', 'Linux', x64, null, false, {userAgent:'CrOS'}],
@@ -54,7 +54,19 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
     const {install,choose} = elements;
     assert.equal(install.textContent, buttonOS ? 'Install for '+buttonOS : undefined);
     assert.equal(choose.hidden, !direct);
-    assert.equal(typeof elements['footer-download'].click, 'function');
+    const links = [elements['footer-download'], direct ? choose : install];
+    for (const link of links) {
+      let prevented = false;
+      const event = { preventDefault(){prevented=true;} };
+      link.click(event);
+      assert.equal(prevented, false);
+      let opened = 0;
+      elements.downloads.showModal = () => opened++;
+      link.click(event);
+      assert.equal(prevented, true);
+      assert.equal(opened, 1);
+      delete elements.downloads.showModal;
+    }
     if (direct) {
       assert.ok(install.href.endsWith(formats[buttonOS]));
       assert.equal(install.click, undefined);
