@@ -86,7 +86,7 @@ p{margin:0}
 #downloads .handset .btn{width:100%;color:white}
 #downloads .handset small{display:block;margin-top:14px}
 #downloads h3{font-size:16px;margin:20px 0 0}
-#downloads.phones>:is(h3,p,.option,.handset:not([aria-current])){display:none}
+#downloads.phones>:is(h3,p,.option:not([aria-current]),.handset:not([aria-current])){display:none}
 #downloads:not(.phones) #others{display:none}
 #downloads #others{position:static;width:100%;height:auto;padding:12px;background:none;font:800 14px Nunito,sans-serif}
 #downloads p{font-size:14px;line-height:1.5;margin:16px 0 0}
@@ -566,6 +566,7 @@ p{margin:0}
     byId('compat').textContent = (compatible ? '' : 'Check compatibility · ') + option.querySelector('small').textContent;
     if (!compatible) return;
     option.setAttribute('aria-current', 'true');
+    dialog.classList.add('phones');
     choose.hidden = false;
     install.removeEventListener('click', openDownloads);
     install.href = option.href;

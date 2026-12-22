@@ -54,8 +54,9 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
     await new Promise(resolve=>setImmediate(resolve));
     const {install,choose} = elements;
     const phone = ['iPhone','Android'].includes(buttonOS);
-    assert.equal(elements.downloads.className, phone ? 'phones' : undefined);
-    if (phone) assert.equal(elements[buttonOS]['aria-current'], 'true');
+    // The dialog opens on the device in use; "Other devices" shows the rest.
+    assert.equal(elements.downloads.className, phone || direct ? 'phones' : undefined);
+    if (phone || direct) assert.equal(elements[buttonOS]['aria-current'], 'true');
     assert.equal(install.textContent, buttonOS ? 'Install for '+buttonOS : undefined);
     assert.equal(choose.hidden, !direct);
     const links = [elements['footer-download'], direct ? choose : install];
