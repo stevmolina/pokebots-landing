@@ -38,16 +38,17 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
       return cpu;
     }};
     const elements = {};
-    for (const id of ['install','choose','footer-download','downloads','compat','others','iPhone','Android',...Object.keys(formats)]) {
+    for (const id of ['install','choose','footer-download','downloads','compat','others','iPhone','Android','get-iphone','get-android','on-phone',...Object.keys(formats)]) {
       const tag = html.match(new RegExp('<[^>]+ id="'+id+'"[^>]*>'))[0];
       elements[id] = {
         href:tag.match(/href="([^"]+)"/)?.[1],
         hidden:tag.includes(' hidden'),
-        classList:{add(name){elements[id].className = name;}},
+        classList:{add(name){elements[id].className = name;}, remove(){elements[id].className = undefined;}},
         querySelector(){return {textContent:'Requirements'};},
         addEventListener(type, cb){this[type] = cb;},
         removeEventListener(type, cb){if(this[type] === cb) delete this[type];},
         setAttribute(name, val){this[name] = val;},
+        removeAttribute(name){delete this[name];},
       };
     }
     runInNewContext(source, {navigator, location:{hash:''}, document:{getElementById:id=>elements[id]}});
@@ -59,6 +60,7 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
     if (phone || direct) assert.equal(elements[buttonOS]['aria-current'], 'true');
     assert.equal(install.textContent, buttonOS ? 'Install for '+buttonOS : undefined);
     assert.equal(choose.hidden, !direct);
+    assert.equal(elements['on-phone'].hidden, phone);
     const links = [elements['footer-download'], direct ? choose : install];
     for (const link of links) {
       let prevented = false;
@@ -83,10 +85,43 @@ for (const [label, platform, cpu, buttonOS, direct, extra] of [
   });
 }
 
-test('the app links open the phone steps', () => {
-  const calls = [];
-  const el = id => ({addEventListener(){}, setAttribute(name){calls.push(id+' '+name);},
-    classList:{add(name){calls.push(id+' '+name);}}, showModal(){calls.push(id+' open');}});
-  runInNewContext(source, {navigator:{platform:'Other'}, location:{hash:'#android'}, document:{getElementById:el}});
-  assert.deepEqual(calls, ['Android aria-current','downloads phones','downloads open']);
+function page(hash, extra = {}) {
+  const elements = {};
+  const el = id => elements[id] ??= {current:false, opened:0,
+    addEventListener(type, cb){this[type] = cb;}, removeEventListener(){},
+    setAttribute(name){if (name === 'aria-current') this.current = true;},
+    removeAttribute(){this.current = false;},
+    querySelector(){return {textContent:'Requirements'};},
+    classList:{add(){elements[id].focused = true;}, remove(){elements[id].focused = false;}},
+    showModal(){this.opened++;}};
+  const navigator = {platform:'macOS', userAgentData:{platform:'macOS', async getHighEntropyValues(){return mac;}}, ...extra};
+  runInNewContext(source, {navigator, location:{hash}, document:{getElementById:el}});
+  const shown = () => ['iPhone','Android','Mac','Windows','Linux'].filter(id => el(id).current);
+  return {el, shown};
+}
+
+for (const [hash, id] of [['#android','Android'], ['#iphone','iPhone']]) {
+  test(hash + ' opens only its own steps, also after the computer is known', async () => {
+    const {el, shown} = page(hash);
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(el('downloads').opened, 1);
+    assert.equal(el('downloads').focused, true);
+    assert.deepEqual(shown(), [id]);
+  });
+}
+
+test('the phone links on a computer show one phone, then the computer again', async () => {
+  const {el, shown} = page('');
+  await new Promise(resolve=>setImmediate(resolve));
+  el('get-android').click({preventDefault(){}});
+  assert.deepEqual(shown(), ['Android']);
+  el('footer-download').click({preventDefault(){}});
+  assert.deepEqual(shown(), ['Mac']);
+});
+
+test('a link for another phone does not replace the device of the visitor', async () => {
+  const {el, shown} = page('#android', {userAgent:'iPhone', userAgentData:undefined});
+  assert.deepEqual(shown(), ['Android']);
+  el('footer-download').click({preventDefault(){}});
+  assert.deepEqual(shown(), ['iPhone']);
 });

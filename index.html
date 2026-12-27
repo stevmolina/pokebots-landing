@@ -67,7 +67,8 @@ p{margin:0}
 .hero .note{margin-top:18px;color:var(--mute);font-size:14px}
 
 #choose{color:var(--blue-d);font-size:14px;text-underline-offset:3px;justify-self:center}
-#compat{color:var(--ink-2);line-height:1.45}
+#compat,#on-phone{color:var(--ink-2);line-height:1.45}
+#on-phone a{color:var(--blue-d);font-weight:800;text-underline-offset:3px}
 #downloads{background:white;color:var(--ink-2);padding:24px;width:min(420px,calc(100% - 32px));margin:auto;border:0;border-radius:24px;text-align:left}
 #downloads:not(.native){display:block;position:relative}
 #downloads:not(.native) form{display:none}
@@ -294,17 +295,18 @@ p{margin:0}
     <strong>Android</strong>
     <ol><li>Tap Download, then open the file.</li><li>If Android asks, allow installs from your browser.</li><li>Tap Install.</li></ol>
     <a class="btn btn-p" href="https://github.com/stevmolina/pokebots/releases/download/android-latest/Pokebots.apk">Download for Android</a>
+    <small>For phones with a 64-bit ARM chip.</small>
   </section>
   <h3>On your computer</h3>
-  <a class="option" id="Mac" href="https://github.com/stevmolina/pokebots/releases/download/v1.0.1/Pokebots-1.0.1-arm64.dmg">
+  <a class="option" id="Mac" href="https://github.com/stevmolina/pokebots/releases/download/v1.0.2/Pokebots-1.0.2-arm64.dmg">
     <strong>Mac</strong><span class="format">.dmg ↓</span>
     <small>Apple silicon · macOS 13 or later</small>
   </a>
-  <a class="option" id="Windows" href="https://github.com/stevmolina/pokebots/releases/download/desktop-1.0.0/Pokebots-1.0.0-win-x64.exe">
+  <a class="option" id="Windows" href="https://github.com/stevmolina/pokebots/releases/download/desktop-1.0.2/Pokebots-1.0.2-win-x64.exe">
     <strong>Windows</strong><span class="format">.exe ↓</span>
     <small>x64 · Unsigned beta · SmartScreen may show a warning</small>
   </a>
-  <a class="option" id="Linux" href="https://github.com/stevmolina/pokebots/releases/download/desktop-1.0.0/Pokebots-1.0.0-linux-x64.deb">
+  <a class="option" id="Linux" href="https://github.com/stevmolina/pokebots/releases/download/desktop-1.0.2/Pokebots-1.0.2-linux-x64.deb">
     <strong>Linux</strong><span class="format">.deb ↓</span>
     <small>Debian or Ubuntu · x64 · Beta</small>
   </a>
@@ -343,6 +345,7 @@ p{margin:0}
       <a id="install" class="btn btn-g" href="#downloads" aria-describedby="compat">Install the app</a>
       <small id="compat">iPhone · Android · Mac · Windows · Linux</small>
       <a id="choose" href="#downloads" hidden>All downloads</a>
+      <small id="on-phone">On your phone: <a id="get-iphone" href="#iphone">iPhone</a> · <a id="get-android" href="#android">Android</a></small>
     </div>
     <p class="note pop" style="animation-delay:.55s">Free to start. Bring your own AI subscription.</p>
   </div>
@@ -441,9 +444,9 @@ p{margin:0}
     </div>
   </div>
   <div class="field" aria-hidden="true">
-    <div class="dev" style="left:4%;top:12%" data-speed=".18"><div class="inner" style="--rot:-16deg"><div class="handset"><div class="message"><img src="purple.webp" alt=""/><i></i></div><i class="on"></i><i></i><i class="on"></i><i></i></div></div></div>
+    <div class="dev" style="left:4%;top:12%" data-speed=".18"><div class="inner" style="--rot:-16deg"><div class="phone"><div class="message"><img src="purple.webp" alt=""/><i></i></div><i class="on"></i><i></i><i class="on"></i><i></i></div></div></div>
     <div class="dev" style="left:50%;top:22%;margin-left:-150px" data-speed="-.08"><div class="inner" style="--rot:4deg;animation-delay:-2s"><div class="laptop"><div class="scr"><div class="video"><img src="blue.webp" alt=""/></div><div class="detail"><svg viewBox="0 0 48 32"><path d="M8 8h32M8 16h25M8 24h18"/></svg></div><div class="detail"><svg viewBox="0 0 48 32"><path d="M6 16h4m5-5v10m6-16v22m6-18v14m6-18v22m6-16v10m5-5h2"/></svg></div></div><div class="base"></div></div></div></div>
-    <div class="dev" style="right:6%;top:4%" data-speed=".24"><div class="inner" style="--rot:14deg;animation-delay:-4s"><div class="handset" style="border-color:#9b82f0"><i class="on"></i><div class="message"><img src="orange.webp" alt=""/><i></i></div><i class="on"></i><i></i></div></div></div>
+    <div class="dev" style="right:6%;top:4%" data-speed=".24"><div class="inner" style="--rot:14deg;animation-delay:-4s"><div class="phone" style="border-color:#9b82f0"><i class="on"></i><div class="message"><img src="orange.webp" alt=""/><i></i></div><i class="on"></i><i></i></div></div></div>
     <div class="dev" style="left:22%;top:66%" data-speed="-.2"><div class="inner" style="--rot:-10deg;animation-delay:-1s"><div class="tile" style="background:#5cc79e"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c0-3 3-5 6-5s6 2 6 5zM12 19c0-3 2-5 4-5 3 0 6 2 6 5z"/></svg></div></div></div>
     <div class="dev" style="right:24%;top:70%" data-speed=".14"><div class="inner" style="--rot:12deg;animation-delay:-3s"><div class="tile" style="background:#f2843c"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l3 4-2 2c1 3 4 6 7 7l2-2 4 3-2 4C10 21 3 14 2 5z"/></svg></div></div></div>
     <div class="dev" style="left:14%;top:0" data-speed="-.3"><div class="inner" style="--rot:20deg;animation-delay:-5s"><div class="tile" style="background:#2f7cf6;width:46px;height:46px"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v11H9l-5 4z"/></svg></div></div></div>
@@ -513,15 +516,28 @@ p{margin:0}
   const dialog = byId('downloads');
   const install = byId('install');
   const choose = byId('choose');
-  function openDownloads(event) {
+  // The device that the dialog opens on. No device shows the full list.
+  let own = null;
+  function focusOn(id) {
+    for (const other of ['iPhone', 'Android', 'Mac', 'Windows', 'Linux']) byId(other).removeAttribute('aria-current');
+    if (!id) return dialog.classList.remove('phones');
+    byId(id).setAttribute('aria-current', 'true');
+    dialog.classList.add('phones');
+  }
+  function openDownloads(event, id = own) {
     if (typeof dialog.showModal !== 'function') return;
     event.preventDefault();
+    focusOn(id);
     dialog.showModal();
   }
   byId('others').addEventListener('click', () => dialog.classList.remove('phones'));
   for (const link of [install, choose, byId('footer-download')]) {
     link.addEventListener('click', openDownloads);
   }
+  byId('get-iphone').addEventListener('click', event => openDownloads(event, 'iPhone'));
+  byId('get-android').addEventListener('click', event => openDownloads(event, 'Android'));
+  // The Pokebots app links here from its "get the phone app" buttons and QR codes.
+  const linked = {'#iphone':'iPhone','#android':'Android'}[location.hash.toLowerCase()];
 
   // Safari and Firefox can report "Intel" on Apple silicon. Reduced user
   // agents can also hide ARM on Windows and Linux. Ask before guessing.
@@ -535,8 +551,9 @@ p{margin:0}
     if (phone) {
       install.textContent = 'Install for ' + phone;
       byId('compat').textContent = phone === 'iPhone' ? 'Add it to your Home Screen' : 'Free download from this page';
-      byId(phone).setAttribute('aria-current', 'true');
-      dialog.classList.add('phones');
+      byId('on-phone').hidden = true;
+      own = phone;
+      if (!linked) focusOn(own);
       return;
     }
     if (hints?.mobile || /Mobile|CrOS/i.test(ua)) return;
@@ -565,18 +582,15 @@ p{margin:0}
       (os === 'Windows' && arch === 'x86'));
     byId('compat').textContent = (compatible ? '' : 'Check compatibility · ') + option.querySelector('small').textContent;
     if (!compatible) return;
-    option.setAttribute('aria-current', 'true');
-    dialog.classList.add('phones');
+    own = os;
+    if (!linked) focusOn(own);
     choose.hidden = false;
     install.removeEventListener('click', openDownloads);
     install.href = option.href;
   }
   recommend(navigator);
-  // The Pokebots app links here from its "get the phone app" buttons and QR codes.
-  const target = {'#iphone':'iPhone','#android':'Android'}[location.hash.toLowerCase()];
-  if (target) {
-    byId(target).setAttribute('aria-current', 'true');
-    dialog.classList.add('phones');
+  if (linked) {
+    focusOn(linked);
     if (typeof dialog.showModal === 'function') dialog.showModal();
   }
 })();
