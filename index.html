@@ -345,7 +345,7 @@ p{margin:0}
       <a id="install" class="btn btn-g" href="#downloads" aria-describedby="compat">Install the app</a>
       <small id="compat">iPhone · Android · Mac · Windows · Linux</small>
       <a id="choose" href="#downloads" hidden>All downloads</a>
-      <small id="on-phone">On your phone: <a id="get-iphone" href="#iphone">iPhone</a> · <a id="get-android" href="#android">Android</a></small>
+      <small id="on-phone">On your phone: <a id="get-iphone" href="#downloads">iPhone</a> · <a id="get-android" href="#downloads">Android</a></small>
     </div>
     <p class="note pop" style="animation-delay:.55s">Free to start. Bring your own AI subscription.</p>
   </div>
@@ -518,6 +518,8 @@ p{margin:0}
   const choose = byId('choose');
   // The device that the dialog opens on. No device shows the full list.
   let own = null;
+  // A choice by the visitor or by the link stays when the slower computer check ends.
+  let picked = false;
   function focusOn(id) {
     for (const other of ['iPhone', 'Android', 'Mac', 'Windows', 'Linux']) byId(other).removeAttribute('aria-current');
     if (!id) return dialog.classList.remove('phones');
@@ -527,10 +529,14 @@ p{margin:0}
   function openDownloads(event, id = own) {
     if (typeof dialog.showModal !== 'function') return;
     event.preventDefault();
+    picked = true;
     focusOn(id);
     dialog.showModal();
   }
-  byId('others').addEventListener('click', () => dialog.classList.remove('phones'));
+  byId('others').addEventListener('click', () => {
+    picked = true;
+    dialog.classList.remove('phones');
+  });
   for (const link of [install, choose, byId('footer-download')]) {
     link.addEventListener('click', openDownloads);
   }
@@ -583,13 +589,14 @@ p{margin:0}
     byId('compat').textContent = (compatible ? '' : 'Check compatibility · ') + option.querySelector('small').textContent;
     if (!compatible) return;
     own = os;
-    if (!linked) focusOn(own);
+    if (!picked) focusOn(own);
     choose.hidden = false;
     install.removeEventListener('click', openDownloads);
     install.href = option.href;
   }
   recommend(navigator);
   if (linked) {
+    picked = true;
     focusOn(linked);
     if (typeof dialog.showModal === 'function') dialog.showModal();
   }

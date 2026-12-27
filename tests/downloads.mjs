@@ -125,3 +125,10 @@ test('a link for another phone does not replace the device of the visitor', asyn
   el('footer-download').click({preventDefault(){}});
   assert.deepEqual(shown(), ['iPhone']);
 });
+
+test('a choice before the computer check ends stays', async () => {
+  const {el, shown} = page('');
+  el('get-android').click({preventDefault(){}});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(shown(), ['Android']);
+});
