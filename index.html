@@ -85,6 +85,8 @@ p{margin:0}
 #downloads .handset[aria-current]{background:#f4f9ff;border-color:var(--blue)}
 #downloads .handset ol{margin:8px 0 12px;padding-left:20px;font-size:14px;line-height:1.6}
 #downloads .handset .btn{width:100%;color:white}
+#ios-testflight{margin:8px 0 6px}
+#ios-testflight:not([href]){display:none}
 #downloads .handset small{display:block;margin-top:14px}
 #downloads h3{font-size:16px;margin:20px 0 0}
 #downloads.phones>:is(h3,p,.option:not([aria-current]),.handset:not([aria-current])){display:none}
@@ -287,9 +289,9 @@ p{margin:0}
   <h3>On your phone</h3>
   <section class="handset" id="iPhone">
     <strong>iPhone and iPad</strong>
+    <a class="btn btn-p" id="ios-testflight">Install via TestFlight</a>
     <ol><li>Open Pokebots in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Open it from there and sign in.</li></ol>
     <a class="btn btn-p" href="https://app.pokebots.xyz/app">Open Pokebots</a>
-    <small>The TestFlight app is coming soon.</small>
   </section>
   <section class="handset" id="Android">
     <strong>Android</strong>
